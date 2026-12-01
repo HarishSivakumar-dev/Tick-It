@@ -55,11 +55,38 @@ public class ProjectMemberController
 		return ResponseEntity.status(HttpStatus.OK).body(ps.verifyEmployeeProjectId(projectId));
 	}
 	
-	@GetMapping("/projects/get//{projectId}/{employeeId}")
+	@GetMapping("/projects/get/{projectId}/{employeeId}")
 	@PreAuthorize("hasRole('USER')")
 	public ResponseEntity<MemberDetailsDto> verifyEmployeeProjectId(@PathVariable long projectId, @PathVariable long employeeId)
 	{
 		return ResponseEntity.status(HttpStatus.OK).body(ps.verifyEmployeeProjectId(projectId, employeeId));
 	}
 	
+	@PostMapping("/projects/handle/member/removal")
+	@PreAuthorize("hasAnyRole('MANAGER', 'ADMIN')")
+	public ResponseEntity<String> handleMemberRemovalRequest(@RequestBody com.harish.TickIt.ProjectService.dtos.RemovalRequestDto dto)
+	{
+		return ResponseEntity.status(HttpStatus.OK).body(ps.removeMemberFromProject(dto.getProjectId(), dto.getEmployeeId()));
+	}
+	
+	@GetMapping("/projects/get/member/removal/requests")
+	@PreAuthorize("hasAnyRole('USER')")
+	public ResponseEntity<List<com.harish.TickIt.ProjectService.dtos.RemovalResponseDto>> getMemberRemovalRequests()
+	{
+		return ResponseEntity.status(HttpStatus.OK).body(ps.getAllRemovalRequestsByManagerId());
+	}
+	
+	@GetMapping("/projects/get/removal")
+	@PreAuthorize("hasAnyRole('MANAGER', 'ADMIN')")
+	public ResponseEntity<List<com.harish.TickIt.ProjectService.dtos.RemovalResponseDto>> getAllMemberRemovalRequests()
+	{
+		return ResponseEntity.status(HttpStatus.OK).body(ps.getAllRemovalRequests());
+	}
+	
+	@PostMapping("/projects/member/removal/submit")
+	@PreAuthorize("hasAnyRole('USER')")
+	public ResponseEntity<String> requestMemberRemoval(@RequestBody com.harish.TickIt.ProjectService.dtos.RemovalRequestDto dto)
+	{
+		return ResponseEntity.status(HttpStatus.OK).body(ps.submitRemovalRequest(dto));
+	}
 }
