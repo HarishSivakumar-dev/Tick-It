@@ -14,14 +14,18 @@ import com.harish.TickIt.ProjectService.dtos.MemberDetailsDto;
 import com.harish.TickIt.ProjectService.dtos.ProjectCreationDto;
 import com.harish.TickIt.ProjectService.dtos.ProjectDetDto;
 import com.harish.TickIt.ProjectService.dtos.ProjectResponseDto;
+import com.harish.TickIt.ProjectService.dtos.RemovalRequestDto;
+import com.harish.TickIt.ProjectService.dtos.RemovalResponseDto;
 import com.harish.TickIt.ProjectService.dtos.UserDetailsDto;
 import com.harish.TickIt.ProjectService.dtos.UserProjectDetailsDto;
 import com.harish.TickIt.ProjectService.dtos.UserProjectDto;
 import com.harish.TickIt.ProjectService.enums.ProjectRole;
 import com.harish.TickIt.ProjectService.enums.ProjectStatus;
+import com.harish.TickIt.ProjectService.models.MemberRemovalRequests;
 import com.harish.TickIt.ProjectService.models.ProjectBelongers;
 import com.harish.TickIt.ProjectService.models.ProjectDetails;
 import com.harish.TickIt.ProjectService.models.ProjectMembers;
+import com.harish.TickIt.ProjectService.repos.MemberRemovalRequestRepo;
 import com.harish.TickIt.ProjectService.repos.ProjectDetailsRepo;
 import com.harish.TickIt.ProjectService.repos.ProjectMembersRepo;
 import com.harish.TickIt.ProjectService.repos.ProjectMembershipRepo;
@@ -42,6 +46,8 @@ public class ProjectService
 	private CacheManager manager;
 	@Autowired
 	private ProjectMembershipRepo rep;
+	@Autowired
+	private MemberRemovalRequestRepo mrr;
 	
 	//
 	@Cacheable(value="AllProjects")
@@ -319,7 +325,116 @@ public class ProjectService
 			return pdt;
 		}	
 	}
-
+	
+	public String removeMemberFromProject(Long projectId, Long employeeId)
+	{
+		ProjectBelongers bel= rep.findByProjectIdAndEmployeeId(projectId, employeeId);
+		
+		if(bel==null)
+			throw new RuntimeException("NO RECORD FOUND");
+		else
+		{
+			int count1= rep.countByProjectIdAndRole(projectId, ProjectRole.PROJECT_MANAGER);
+			int count2= rep.countByProjectIdAndRole(projectId, ProjectRole.TEAM_LEAD);
+			
+			if((bel.getRole().equals(ProjectRole.PROJECT_MANAGER) && count1==1) || (bel.getRole().equals(ProjectRole.TEAM_LEAD) && count2==1))
+			{
+				throw new RuntimeException("THIS ACTION CANNOT BE PERFORMED AS THIS IS THE ONLY "+bel.getRole()+" IN THE PROJECT");
+			}
+			
+			bel.setActive(false);
+			bel.setRelievedDate(LocalDateTime.now());
+			
+			rep.save(bel);
+			
+			manager.getCache("UserProjects").evict(employeeId);
+			manager.getCache("ProjectMembers").evict(projectId);
+			
+			return "Member Removed Successfully";
+		}
+	}
+	
+	public String submitRemovalRequest(RemovalRequestDto dto)
+	{
+		UserPrincipal up= (UserPrincipal) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+		ProjectBelongers bel= rep.findByProjectIdAndEmployeeId(dto.getProjectId(), up.getEmployeeId());
+		
+		if(bel==null)
+		{
+			throw new RuntimeException("NO RECORD FOUND ! ");
+		}
+		else
+		{
+			if(!bel.getRole().equals(ProjectRole.PROJECT_MANAGER))
+			{
+				throw new RuntimeException("CANNOT SUBMIT REQUEST");
+			}
+			else
+			{
+				MemberRemovalRequests req= new MemberRemovalRequests();
+				req.setEmployeeId(dto.getEmployeeId());
+				req.setProjectId(bel.getProjectId());
+				req.setReason(dto.getReason());
+				req.setRequestedDate(LocalDateTime.now());
+				req.setRequestedManagerId(up.getEmployeeId());
+				req.setStatus(com.harish.TickIt.ProjectService.enums.RemovalRequestStatus.PENDING);
+				req.setHandledById(null);
+				req.setHandledDate(null);
+				
+				mrr.save(req);
+				
+				return "Request Submitted Successfully";
+			}
+		}	
+	}
+	
+	public List<RemovalResponseDto> getAllRemovalRequests()
+	{
+		List<RemovalResponseDto> ls= mrr.findByRemovalRequestStatus(com.harish.TickIt.ProjectService.enums.RemovalRequestStatus.PENDING)
+											.stream()
+											.map(r->{
+												RemovalResponseDto dto= new RemovalResponseDto();
+												dto.setEmployeeId(r.getEmployeeId());
+												dto.setHandledById(r.getHandledById());
+												dto.setHandledDate(r.getHandledDate());
+												dto.setProjectId(r.getProjectId());
+												dto.setReason(r.getReason());
+												dto.setRequestedDate(r.getRequestedDate());
+												dto.setRequestedManagerId(r.getRequestedManagerId());
+												dto.setStatus(r.getStatus());
+												
+												return dto;
+											})
+											.toList();
+											
+		
+		return ls;
+	}
+	
+	public List<RemovalResponseDto> getAllRemovalRequestsByManagerId()
+	{
+		UserPrincipal up= (UserPrincipal) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+		List<RemovalResponseDto> ls= mrr.findByRequestedManagerId(up.getEmployeeId(), com.harish.TickIt.ProjectService.enums.RemovalRequestStatus.PENDING)
+											.stream()
+											.map(r->{
+												RemovalResponseDto dto= new RemovalResponseDto();
+												dto.setEmployeeId(r.getEmployeeId());
+												dto.setHandledById(r.getHandledById());
+												dto.setHandledDate(r.getHandledDate());
+												dto.setProjectId(r.getProjectId());
+												dto.setReason(r.getReason());
+												dto.setRequestedDate(r.getRequestedDate());
+												dto.setRequestedManagerId(r.getRequestedManagerId());
+												dto.setStatus(r.getStatus());
+												
+												return dto;
+											})
+											.toList();
+											
+		
+		return ls;
+	}
+	
 	public MemberDetailsDto verifyEmployeeProjectId(long projectId)
 	{
 		UserPrincipal usr= (UserPrincipal) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
