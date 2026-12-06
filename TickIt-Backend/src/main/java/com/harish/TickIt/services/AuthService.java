@@ -8,6 +8,7 @@ import java.util.Optional;
 import java.util.UUID;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.RedisTemplate;
+import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -20,14 +21,12 @@ import com.harish.TickIt.Exceptions.RefreshTokenInvalidException;
 import com.harish.TickIt.Exceptions.RefreshTokenMalformedException;
 import com.harish.TickIt.Exceptions.UserAlreadyRegisteredException;
 import com.harish.TickIt.dtos.RefreshDto;
-import com.harish.TickIt.dtos.UserDetailsDto;
 import com.harish.TickIt.dtos.UserFeignResponse;
 import com.harish.TickIt.dtos.UserLoginDto;
-import com.harish.TickIt.dtos.UserProfileDto;
 import com.harish.TickIt.dtos.UserRegDto;
 import com.harish.TickIt.enums.Designation;
-import com.harish.TickIt.feign.ProjectServiceFeign;
-import com.harish.TickIt.feign.UserServiceFeign;
+import com.harish.TickIt.events.ProfileCreationEvent;
+import com.harish.TickIt.events.UserCreationEvent;
 import com.harish.TickIt.models.EmployeeManagement;
 import com.harish.TickIt.models.Roles;
 import com.harish.TickIt.models.SessionManagement;
@@ -47,10 +46,6 @@ public class AuthService
 	@Autowired
 	private RoleRepo rolerep;
 	@Autowired
-	private UserServiceFeign userServiceFeign;
-	@Autowired
-	private ProjectServiceFeign project;
-	@Autowired
 	private EmployeeManagementRepo emr;
 	@Autowired
 	private JwtUtil util;
@@ -67,6 +62,8 @@ public class AuthService
 	private JwtUtil jwtUtil;
 	@Autowired
 	private SessionClearanceService sessionClearanceService;
+	@Autowired
+	private KafkaTemplate <String, Object> kafkaTemplate;
 	
 	@Transactional
 	public UserRegistration registerUser(UserRegDto dto)
@@ -224,9 +221,9 @@ public class AuthService
 		return reg;
 	}
 	
-	public String createUserProfile(UserRegistration reg, Long employeeId)
+	public void createUserProfile(UserRegistration reg, Long employeeId)
 	{
-		UserProfileDto updto= new UserProfileDto();
+		ProfileCreationEvent updto= new ProfileCreationEvent();
 		updto.setEmail(reg.getEmail());
 		updto.setUserName(reg.getUserName());
 		updto.setEmployeeId(employeeId);
@@ -234,20 +231,18 @@ public class AuthService
 		updto.setDepartment(reg.getDepartment().toString());
 		updto.setProfileCreatedAt(reg.getRegistrationDate());
 		
-		String res= userServiceFeign.createUserProfile(updto).getBody();
-		
-		return res;	
+		kafkaTemplate.send("user-creation-topic", updto);
 	}
-	public String createProjectDetails(UserRegistration reg)
+	
+	public void createProjectDetails(UserRegistration reg)
 	{
-		UserDetailsDto dt= new UserDetailsDto();
+		UserCreationEvent dt= new UserCreationEvent();
 		dt.setEmail(reg.getEmail());
 		dt.setEmployeeId(reg.getEmployeeId());
 		dt.setUserName(reg.getUserName());
-	
-		String resp= project.saveUserDetails(dt).getBody();
 		
-		return resp;	
+		kafkaTemplate.send("user-creation-topic", dt);
+		
 	}
 	public UserRegistration registerUserOauth(String email, String name)
 	{
