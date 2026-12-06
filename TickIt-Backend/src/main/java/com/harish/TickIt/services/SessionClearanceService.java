@@ -1,8 +1,8 @@
 package com.harish.TickIt.services;
 
 import java.util.Optional;
+
 import java.util.UUID;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
@@ -12,8 +12,11 @@ import com.harish.TickIt.repositories.SessionManagementRepo;
 @Component
 public class SessionClearanceService 
 {
-	@Autowired
 	private SessionManagementRepo smr;
+	public SessionClearanceService(SessionManagementRepo smr) 
+	{
+		this.smr= smr;
+	}
 	
 	@Transactional(propagation = Propagation.REQUIRES_NEW)
 	public void clearSession(UUID uuid) 
