@@ -18,8 +18,15 @@ public class JwtUtil
 	public Boolean verifyJwt(String token)
 	{
 		SecretKey key= Keys.hmacShaKeyFor(secretKey.getBytes());
-		Boolean res= Jwts.parser().verifyWith(key).build().parseSignedClaims(token) !=null;
-		return res;
+		try
+		{
+			Jwts.parser().verifyWith(key).build().parseSignedClaims(token);
+			return true;
+		}
+		catch(Exception e)
+		{
+			return false;
+		}
 	}
 	
 	public List<String> getRoles(String token)
