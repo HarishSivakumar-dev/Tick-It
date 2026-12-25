@@ -4,25 +4,28 @@ import com.harish.TickIt.TicketService.dtos.TicketCommentPayloadDto;
 
 public class TicketCommentsEvent
 {
-	private String eventType; 
-	private TicketCommentPayloadDto payload;
+	private String message; 
+	private TicketCommentPayloadDto details;
 	
 	
-	public TicketCommentsEvent(String eventType, TicketCommentPayloadDto payload) {
+	public TicketCommentsEvent(String message, TicketCommentPayloadDto details) {
 		super();
-		this.eventType = eventType;
-		this.payload = payload;
+		this.message = message;
+		this.details = details;
 	}
-	public String getEventType() {
-		return eventType;
+	public String getMessage() {
+		return message;
 	}
-	public void setEventType(String eventType) {
-		this.eventType = eventType;
+	public void setMessage(String message) {
+		this.message = message;
 	}
-	public TicketCommentPayloadDto getPayload() {
-		return payload;
+	public TicketCommentPayloadDto getDetails() {
+		return details;
 	}
-	public void setPayload(TicketCommentPayloadDto payload) {
-		this.payload = payload;
+	public void setDetails(TicketCommentPayloadDto details) {
+		this.details = details;
 	}
+	
+	
+	
 }
