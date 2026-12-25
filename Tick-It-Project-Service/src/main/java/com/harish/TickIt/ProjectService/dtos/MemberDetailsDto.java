@@ -10,7 +10,7 @@ public class MemberDetailsDto
 	private String mailId;
 	private String userName;
 	private ProjectRole role;
-	private boolean isActive;
+	private Boolean isProjectActive;
 	private LocalDateTime assignedDate;
 	private LocalDateTime relievedDate;
 	
@@ -44,11 +44,11 @@ public class MemberDetailsDto
 	public void setRole(ProjectRole role) {
 		this.role = role;
 	}
-	public boolean isActive() {
-		return isActive;
+	public Boolean getIsProjectActive() {
+		return isProjectActive;
 	}
-	public void setActive(boolean isActive) {
-		this.isActive = isActive;
+	public void setIsProjectActive(Boolean isProjectActive) {
+		this.isProjectActive = isProjectActive;
 	}
 	public LocalDateTime getAssignedDate() {
 		return assignedDate;
