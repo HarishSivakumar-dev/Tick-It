@@ -49,6 +49,7 @@ public class TicketCommentService
 		TicketComments tc= new TicketComments();
 		tc.setCreatedAt(LocalDateTime.now());
 		tc.setEmployeeId(user.getEmployeeId());
+		tc.setProjectId(tk.get().getProjectId());
 		tc.setUpdatedAt(null);
 		tc.setTicketId(ticketId);
 		tc.setEmployeeName(user.getUserName());
