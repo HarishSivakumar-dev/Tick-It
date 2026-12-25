@@ -145,6 +145,7 @@ public class UserService
 		
 		UserProfile user= userProfileRepo.findByEmployeeId(prin.getEmployeeId()).orElseThrow(()->new RuntimeException("User not found"));
 		user.setProfilePictureUrl(null);
+		user.setProfileCompleted(false);
 		String s=cloud.photoDelete(user.getEmployeeId());
 		redisTemplate.delete("userProfile:"+user.getEmployeeId());
 		
