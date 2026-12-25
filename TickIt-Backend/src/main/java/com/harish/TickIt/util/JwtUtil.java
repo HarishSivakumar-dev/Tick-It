@@ -82,6 +82,12 @@ public class JwtUtil
 		return Jwts.parser().verifyWith(secretKey).build().parseSignedClaims(token).getPayload().getSubject();
 	}
 	
+	public Long getUserId(String token)
+	{
+		SecretKey secretKey = Keys.hmacShaKeyFor(SECRET_KEY.getBytes());
+		return Jwts.parser().verifyWith(secretKey).build().parseSignedClaims(token).getPayload().get("employeeId", Long.class);
+	}
+	
 	public String generateRefreshToken(UserRegistration user, UUID sessionId)
 	{
 		SecretKey secretKey = Keys.hmacShaKeyFor(REFRESH_SECRET.getBytes());
