@@ -268,7 +268,7 @@ public class AuthService
 			
 			if(sm.isPresent() && sm.get().getRevoked()==Boolean.FALSE)
 			{
-				UserRegistration usr= rep.findByEmployeeId(util.getUserId(token)).orElseThrow(()-> new RuntimeException("NO USER FOUND"));
+				UserRegistration usr= rep.findByEmployeeId(sm.get().getEmployeeID()).orElseThrow(()-> new RuntimeException("NO USER FOUND"));
 				UUID sessionId= sm.get().getSessionId();
 				String tok=util.generateToken(usr, sessionId);
 				
