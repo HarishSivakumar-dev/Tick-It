@@ -448,7 +448,7 @@ public class ProjectService
 		dto.setUserName(pm.getUserName());
 		dto.setAssignedDate(pm.getAssignedDate());
 		dto.setRelievedDate(pm.getRelievedDate());
-		dto.setActive(pm.isActive());
+		dto.setIsProjectActive(pm.isActive());
 		
 		return dto;
 	}
@@ -465,7 +465,7 @@ public class ProjectService
 		dto.setUserName(pm.getUserName());
 		dto.setAssignedDate(pm.getAssignedDate());
 		dto.setRelievedDate(pm.getRelievedDate());
-		dto.setActive(pm.isActive());
+		dto.setIsProjectActive(pm.isActive());
 		
 		return dto;
 	}
