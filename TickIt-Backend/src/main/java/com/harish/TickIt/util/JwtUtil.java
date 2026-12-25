@@ -84,7 +84,7 @@ public class JwtUtil
 	
 	public Long getUserId(String token)
 	{
-		SecretKey secretKey = Keys.hmacShaKeyFor(SECRET_KEY.getBytes());
+		SecretKey secretKey = Keys.hmacShaKeyFor(REFRESH_SECRET.getBytes());
 		return Jwts.parser().verifyWith(secretKey).build().parseSignedClaims(token).getPayload().get("employeeId", Long.class);
 	}
 	
@@ -100,7 +100,7 @@ public class JwtUtil
 		return Jwts.builder()
 				   .subject(user.getUserName())
 				   .claim("roles", st)
-				   .claim("employeeId", user.getId())
+				   .claim("employeeId", user.getEmployeeId())
 				   .claim("uuid", UUID.randomUUID())
 				   .claim("sessionId", sessionId)
 				   .signWith(secretKey)
