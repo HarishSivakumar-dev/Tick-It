@@ -22,7 +22,12 @@ public class ResponseWrapperImpl implements com.harish.TickIt.UserService.wrappe
 		responseDto.setAddress(userProfile.getAddress());
 		responseDto.setDateOfBirth(userProfile.getDateOfBirth());
 		responseDto.setGender(userProfile.getGender());
-		
+		responseDto.setBio(userProfile.getBio());
+		responseDto.setProfileCreatedAt(userProfile.getProfileCreatedAt());
+		responseDto.setProfileCompleted(userProfile.getProfileCompleted());
+		responseDto.setProfileUpdatedAt(userProfile.getProfileUpdatedAt());
+		responseDto.setDesignation(userProfile.getDesignation());
+	
 		return responseDto;
 	}
 
