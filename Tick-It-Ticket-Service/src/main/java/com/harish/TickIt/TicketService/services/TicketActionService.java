@@ -190,7 +190,7 @@ public class TicketActionService
 		Ticket tk= ticketRepo.findById(dto.getTicketId()).orElseThrow(()-> new Exception("TICKET NOT FOUND !"));
 		UserFeignDto ufr=  ufc.getUserFromAuthService(Long.valueOf(dto.getEmployeeId())).getBody();
 		
-		if(!tk.getStatus().equals(TicketStatus.REOPENED) || !tk.getStatus().equals(TicketStatus.OPEN))
+		if(!(tk.getStatus().equals(TicketStatus.REOPENED) || tk.getStatus().equals(TicketStatus.OPEN)))
 		{
 			throw new RuntimeException("Ticket Already Assigned");
 		}
