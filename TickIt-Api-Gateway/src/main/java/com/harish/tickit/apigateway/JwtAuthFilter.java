@@ -20,7 +20,6 @@ public class JwtAuthFilter extends OncePerRequestFilter
 	@Autowired
 	private JwtUtil util;
 	@Autowired
-	
 	private RedisTemplate<String, Object> redisTemplate;
 
 	@Override
