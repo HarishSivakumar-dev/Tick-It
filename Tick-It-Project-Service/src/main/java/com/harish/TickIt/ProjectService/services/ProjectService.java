@@ -33,6 +33,8 @@ import org.springframework.cache.CacheManager;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.cache.annotation.Caching;
+import org.springframework.kafka.annotation.KafkaListener;
+
 import jakarta.transaction.Transactional;
 
 @Component
@@ -177,7 +179,7 @@ public class ProjectService
 		return res;
 	}
 	
-	@Transactional
+	@KafkaListener(topics="project-member-topic", groupId="member-info")
 	@CacheEvict(value="ProjectMembersUnassigned", allEntries=true)
 	public String userInfoPopulation(UserProjectDto dto)
 	{
