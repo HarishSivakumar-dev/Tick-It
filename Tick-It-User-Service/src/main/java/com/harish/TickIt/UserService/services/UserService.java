@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.RedisTemplate;
+import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
@@ -38,6 +39,7 @@ public class UserService
 		return userProfile;
 	}
 	
+	@KafkaListener(topics="user-creation-topic", groupId="create-user")
 	public String createUserProfile(UserProfileDto dto)
 	{
 		UserProfile userProfile=new UserProfile();
