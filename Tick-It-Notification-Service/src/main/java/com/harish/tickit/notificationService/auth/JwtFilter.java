@@ -38,7 +38,7 @@ public class JwtFilter extends OncePerRequestFilter
 		{
 			if(head.startsWith("Bearer") && head.substring(7)!=null)
 			{
-				String token= util.getUsername(head);
+				String token= head.substring(7);
 				if(util.validateToken(token) && !redisTemplate.hasKey("blacklist:"+util.getUuidFromToken(token)))
 				{
 					List<String> ls= util.getRolesFromToken(token);
