@@ -10,7 +10,6 @@ import com.harish.TickIt.TicketService.dtos.UserFeignDto;
 @FeignClient("Tick-It-Auth-Service")
 public interface UserFeignClient
 {
-	@GetMapping("api/user/get/details/{userId}")
-	ResponseEntity<UserFeignDto> getUserFromAuthService(@PathVariable Long employeeId);
-
+	@GetMapping("api/auth/user/get/details/{userId}")
+	ResponseEntity<UserFeignDto> getUserFromAuthService(@PathVariable("userId") Long employeeId);
 }
