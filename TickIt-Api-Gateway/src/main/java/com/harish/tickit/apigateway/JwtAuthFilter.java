@@ -30,7 +30,7 @@ public class JwtAuthFilter extends OncePerRequestFilter
 		// TODO Auto-generated method stub
 		String s= request.getRequestURI();
 		
-		if(s.equals("/api/register") || s.equals("/api/login") || s.startsWith("/oauth2/authorization/google") || s.startsWith("/login/oauth2/code/google") || s.startsWith("/favicon.ico"))
+		if(s.equals("/api/auth/user/register") || s.equals("/api/auth/user/login") || s.startsWith("/oauth2/authorization/google") || s.equals("/api/auth/user/refresh") ||s.startsWith("/login/oauth2/code/google") || s.startsWith("/favicon.ico"))
 		{
 			System.out.println("Inside api gateway");
 			filterChain.doFilter(request, response);
