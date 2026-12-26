@@ -138,7 +138,7 @@ public class TicketActionService
 			ap=false;
 		
 		UserPrincipal up= (UserPrincipal) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
-		if(!ap || !(ticket.getAssignedEmployeeId()==up.getEmployeeId()))
+		if(!ap || !(ticket.getAssignedEmployeeId().equals(up.getEmployeeId())))
 		{
 			if(!Set.of("TEAM_LEAD", "PROJECT_MANAGER").contains(dt.getRole()))
 				throw new RuntimeException("UNAUTHORIZED");		
@@ -202,7 +202,7 @@ public class TicketActionService
 		MemberDetailsDto dt= pfc.verifyEmployee(tk.getProjectId()).getBody();
 		
 		boolean rp=false;
-		if(ufr.getEmployeeId()!=up.getEmployeeId())
+		if(!ufr.getEmployeeId().equals(up.getEmployeeId()))
 		{
 			rp=true;
 			if(Set.of("PROJECT_MANAGER", "TEAM_LEAD").contains(dt.getRole()))
