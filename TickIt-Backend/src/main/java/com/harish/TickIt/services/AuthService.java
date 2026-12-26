@@ -241,7 +241,7 @@ public class AuthService
 		dt.setEmployeeId(reg.getEmployeeId());
 		dt.setUserName(reg.getUserName());
 		
-		kafkaTemplate.send("user-creation-topic", dt);
+		kafkaTemplate.send("project-member-topic", dt);
 		
 	}
 	public UserRegistration registerUserOauth(String email, String name)
