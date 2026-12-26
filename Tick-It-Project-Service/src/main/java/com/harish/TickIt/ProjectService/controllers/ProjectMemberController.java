@@ -43,7 +43,7 @@ public class ProjectMemberController
 	@PreAuthorize("hasRole('USER')")
 	public ResponseEntity<List<UserProjectDetailsDto>> getProjectsForUser()
 	{
-		UserPrincipal up= (UserPrincipal) SecurityContextHolder.getContext().getAuthentication();
+		UserPrincipal up= (UserPrincipal) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
 		return ResponseEntity.status(HttpStatus.OK).body(ps.getAllUserProjects(up.getEmployeeId()));
 	}
 	
