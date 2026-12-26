@@ -25,7 +25,7 @@ public class SecurityConfig
 				  .formLogin(f->f.disable())
 				  .httpBasic(b->b.disable())
 				  .sessionManagement(r->r.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-				  .authorizeHttpRequests(r->r.requestMatchers("/api/login", "/api/register","/oauth2/authorization/google", "/login/oauth2/code/google", "/favicon.ico").permitAll().anyRequest().authenticated())
+				  .authorizeHttpRequests(r->r.requestMatchers("/api/auth/user/login", "/api/auth/user/register","/oauth2/authorization/google", "/login/oauth2/code/google", "/favicon.ico", "/api/auth/user/refresh").permitAll().anyRequest().authenticated())
 				  .addFilterBefore(auth, UsernamePasswordAuthenticationFilter.class)
 				  .addFilterAfter(rateLimit, JwtAuthFilter.class)
 				  .build();
