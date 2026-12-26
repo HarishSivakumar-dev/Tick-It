@@ -66,7 +66,6 @@ public class ProjectHomeController
 	@PreAuthorize("hasRole('USER')")
 	public ProjectDetDto findProjectById(@RequestHeader(value = "Authorization", required = false) String token, @RequestParam long projectId)
 	{
-		System.out.println("Token received: " + token);
 		return ps.findProject(projectId);
 	}
 	
