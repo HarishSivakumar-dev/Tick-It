@@ -390,7 +390,7 @@ public class ProjectService
 	
 	public List<RemovalResponseDto> getAllRemovalRequests()
 	{
-		List<RemovalResponseDto> ls= mrr.findByRemovalRequestStatus(com.harish.TickIt.ProjectService.enums.RemovalRequestStatus.PENDING)
+		List<RemovalResponseDto> ls= mrr.findByStatus(com.harish.TickIt.ProjectService.enums.RemovalRequestStatus.PENDING)
 											.stream()
 											.map(r->{
 												RemovalResponseDto dto= new RemovalResponseDto();
