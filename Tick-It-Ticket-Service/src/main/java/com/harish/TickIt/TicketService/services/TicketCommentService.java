@@ -118,6 +118,7 @@ public class TicketCommentService
 		return "Comment updated";
 	}
 	
+	@Transactional
 	public String softDeleteEmployeeComment(int commentId)
 	{
 		TicketComments tc= tcr.findById(commentId).orElseThrow(()-> new RuntimeException("NO COMMENT FOUND"));
