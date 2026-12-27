@@ -21,6 +21,7 @@ import com.harish.TickIt.ProjectService.dtos.UserProjectDetailsDto;
 import com.harish.TickIt.ProjectService.dtos.UserProjectDto;
 import com.harish.TickIt.ProjectService.enums.ProjectRole;
 import com.harish.TickIt.ProjectService.enums.ProjectStatus;
+import com.harish.TickIt.ProjectService.enums.RemovalRequestStatus;
 import com.harish.TickIt.ProjectService.models.MemberRemovalRequests;
 import com.harish.TickIt.ProjectService.models.ProjectBelongers;
 import com.harish.TickIt.ProjectService.models.ProjectDetails;
@@ -328,8 +329,13 @@ public class ProjectService
 		}	
 	}
 	
-	public String removeMemberFromProject(Long projectId, Long employeeId)
+	@Transactional
+	public String removeMemberFromProject(RemovalResponseDto dto)
 	{
+		long projectId=dto.getProjectId();
+		long employeeId=dto.getEmployeeId();
+		
+		UserPrincipal up= (UserPrincipal)SecurityContextHolder.getContext().getAuthentication().getPrincipal();
 		ProjectBelongers bel= rep.findByProjectIdAndEmployeeId(projectId, employeeId);
 		
 		if(bel==null)
@@ -344,10 +350,16 @@ public class ProjectService
 				throw new RuntimeException("THIS ACTION CANNOT BE PERFORMED AS THIS IS THE ONLY "+bel.getRole()+" IN THE PROJECT");
 			}
 			
-			bel.setActive(false);
-			bel.setRelievedDate(LocalDateTime.now());
-			
-			rep.save(bel);
+			if(dto.getStatus().equals(RemovalRequestStatus.APPROVED))
+			{
+				bel.setActive(false);
+				bel.setRelievedDate(LocalDateTime.now());
+			}
+	
+			MemberRemovalRequests mrq= mrr.findByEmployeeIdAndProjectId(employeeId, projectId);
+			mrq.setHandledById(up.getEmployeeId());
+			mrq.setHandledDate(LocalDateTime.now());
+			mrq.setStatus(dto.getStatus());
 			
 			manager.getCache("UserProjects").evict(employeeId);
 			manager.getCache("ProjectMembers").evict(projectId);
@@ -415,6 +427,7 @@ public class ProjectService
 	
 	public List<RemovalResponseDto> getAllRemovalRequestsByManagerId()
 	{
+		
 		UserPrincipal up= (UserPrincipal) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
 		List<RemovalResponseDto> ls= mrr.findByRequestedManagerId(up.getEmployeeId(), com.harish.TickIt.ProjectService.enums.RemovalRequestStatus.PENDING)
 											.stream()
