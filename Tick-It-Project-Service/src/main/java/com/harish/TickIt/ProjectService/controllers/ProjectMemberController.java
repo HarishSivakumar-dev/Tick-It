@@ -11,12 +11,14 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import com.harish.TickIt.ProjectService.auth.UserPrincipal;
 import com.harish.TickIt.ProjectService.dtos.MemberDetailsDto;
 import com.harish.TickIt.ProjectService.dtos.UserDetailsDto;
 import com.harish.TickIt.ProjectService.dtos.UserProjectDetailsDto;
 import com.harish.TickIt.ProjectService.dtos.UserProjectDto;
+import com.harish.TickIt.ProjectService.enums.RemovalRequestStatus;
 import com.harish.TickIt.ProjectService.services.ProjectService;
 
 @RestController
@@ -70,9 +72,9 @@ public class ProjectMemberController
 	
 	@GetMapping("/projects/get/member/removal/requests")
 	@PreAuthorize("hasAnyRole('USER')")
-	public ResponseEntity<List<com.harish.TickIt.ProjectService.dtos.RemovalResponseDto>> getMemberRemovalRequests()
+	public ResponseEntity<List<com.harish.TickIt.ProjectService.dtos.RemovalResponseDto>> getMemberRemovalRequests(@RequestParam(required=false) RemovalRequestStatus status)
 	{
-		return ResponseEntity.status(HttpStatus.OK).body(ps.getAllRemovalRequestsByManagerId());
+		return ResponseEntity.status(HttpStatus.OK).body(ps.getAllRemovalRequestsByManagerId(status));
 	}
 	
 	@GetMapping("/projects/get/removal")
