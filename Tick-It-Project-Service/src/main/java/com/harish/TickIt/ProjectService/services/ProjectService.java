@@ -425,29 +425,37 @@ public class ProjectService
 		return ls;
 	}
 	
-	public List<RemovalResponseDto> getAllRemovalRequestsByManagerId()
+	public List<RemovalResponseDto> getAllRemovalRequestsByManagerId(RemovalRequestStatus status)
 	{
 		
 		UserPrincipal up= (UserPrincipal) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
-		List<RemovalResponseDto> ls= mrr.findByRequestedManagerId(up.getEmployeeId(), com.harish.TickIt.ProjectService.enums.RemovalRequestStatus.PENDING)
-											.stream()
-											.map(r->{
-												RemovalResponseDto dto= new RemovalResponseDto();
-												dto.setEmployeeId(r.getEmployeeId());
-												dto.setHandledById(r.getHandledById());
-												dto.setHandledDate(r.getHandledDate());
-												dto.setProjectId(r.getProjectId());
-												dto.setReason(r.getReason());
-												dto.setRequestedDate(r.getRequestedDate());
-												dto.setRequestedManagerId(r.getRequestedManagerId());
-												dto.setStatus(r.getStatus());
-												
-												return dto;
-											})
-											.toList();
-											
+		List<MemberRemovalRequests> lk= new ArrayList<>();
 		
-		return ls;
+		if(status==null)
+		{
+			lk=mrr.findByRequestedManagerId(up.getEmployeeId());
+		}
+		else
+		{
+			lk=mrr.findByRequestedManagerIdAndStatus(up.getEmployeeId(),status);
+		}
+		
+			List<RemovalResponseDto> ls= lk.stream()
+										   .map(r->{
+											   		RemovalResponseDto dto= new RemovalResponseDto();
+											   		dto.setEmployeeId(r.getEmployeeId());
+											   		dto.setHandledById(r.getHandledById());
+											   		dto.setHandledDate(r.getHandledDate());
+											   		dto.setProjectId(r.getProjectId());
+											   		dto.setReason(r.getReason());
+											   		dto.setRequestedDate(r.getRequestedDate());
+											   		dto.setRequestedManagerId(r.getRequestedManagerId());
+											   		dto.setStatus(r.getStatus());
+						
+											   		return dto;
+										   		   })
+										   .toList();
+			return ls;
 	}
 	
 	public MemberDetailsDto verifyEmployeeProjectId(long projectId)
