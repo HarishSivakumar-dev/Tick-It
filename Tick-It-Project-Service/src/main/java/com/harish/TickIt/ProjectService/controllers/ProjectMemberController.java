@@ -63,9 +63,9 @@ public class ProjectMemberController
 	
 	@PostMapping("/projects/handle/member/removal")
 	@PreAuthorize("hasAnyRole('MANAGER', 'ADMIN')")
-	public ResponseEntity<String> handleMemberRemovalRequest(@RequestBody com.harish.TickIt.ProjectService.dtos.RemovalRequestDto dto)
+	public ResponseEntity<String> handleMemberRemovalRequest(@RequestBody com.harish.TickIt.ProjectService.dtos.RemovalResponseDto dto)
 	{
-		return ResponseEntity.status(HttpStatus.OK).body(ps.removeMemberFromProject(dto.getProjectId(), dto.getEmployeeId()));
+		return ResponseEntity.status(HttpStatus.OK).body(ps.removeMemberFromProject(dto));
 	}
 	
 	@GetMapping("/projects/get/member/removal/requests")
