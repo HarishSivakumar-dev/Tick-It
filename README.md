@@ -14,22 +14,10 @@ A developer resolves a high-priority issue. Who verified the fix? What happens i
 
 ## Ticket lifecycle
 
-```mermaid
-flowchart LR
-    O([Open]) take@--> I[In progress]
-    I submit@--> P{"Resolved<br/>Pending review"}
-    P -->|Approve| A([Approved])
-    P -->|Return| R[Reopened]
-    R -->|Reassign| I
-    take@{ animation: slow }
-    submit@{ animation: slow }
-    classDef work fill:#E0F2FE,stroke:#0284C7,color:#0C4A6E
-    classDef review fill:#FEF3C7,stroke:#D97706,color:#78350F
-    classDef done fill:#D1FAE5,stroke:#059669,color:#064E3B
-    class O,I work
-    class P,R review
-    class A done
-```
+**Open** → **In progress** → **Resolved** (pending review)
+
+↳ **Approved** · Keep the resolution and record the decision.<br>
+↳ **Returned** · Reopen the ticket and send it back for reassignment.
 
 | Action | Ticket state | What changes |
 | --- | --- | --- |
@@ -101,30 +89,15 @@ Tick-It runs as **eight Spring applications**. Five own business data. The gatew
 
 Ticket uses OpenFeign to look up employee details in Authentication and verify membership and project state in Project. The Feign interceptor forwards the caller's authorization header. Kafka handles the work that can happen asynchronously.
 
-```mermaid
-flowchart LR
-    Auth[Authentication] --> UQ([user-creation-topic])
-    Auth --> PQ([project-member-topic])
-    UQ profile@--> U[User]
-    PQ roster@--> P[Project]
-    T[Ticket] --> TQ([Ticket-Events])
-    T --> CQ([Ticket-Comments])
-    TQ action@--> N[Notification]
-    CQ comment@--> N
-    profile@{ animation: slow }
-    roster@{ animation: slow }
-    action@{ animation: slow }
-    comment@{ animation: slow }
-    classDef topic fill:#EDE9FE,stroke:#8B5CF6,color:#4C1D95
-    class UQ,PQ,TQ,CQ topic
-```
+**Registration** → Authentication → User and Project<br>
+**Ticket activity** → Ticket → Notification
 
-| Kafka topic | Producer event | Consumer group |
+| Kafka topic | Published event | Consumer (group) |
 | --- | --- | --- |
-| `user-creation-topic` | Authentication publishes `ProfileCreationEvent` | `create-user` |
-| `project-member-topic` | Authentication publishes `UserCreationEvent` | `member-info` |
-| `Ticket-Events` | Ticket publishes `TicketActionEvent` on creation, status updates, and deletion | `tickit-debug` |
-| `Ticket-Comments` | Ticket publishes `TicketCommentsEvent` on comment creation, edits, and deletion | `tickit-debug-comments` |
+| `user-creation-topic` | `ProfileCreationEvent` on registration | User (`create-user`) |
+| `project-member-topic` | `UserCreationEvent` on registration | Project (`member-info`) |
+| `Ticket-Events` | `TicketActionEvent` on creation, status updates, and deletion | Notification (`tickit-debug`) |
+| `Ticket-Comments` | `TicketCommentsEvent` on comment creation, edits, and deletion | Notification (`tickit-debug-comments`) |
 
 Ticket and comment events use the key `ProjectId:<id>`. Each consumer maps the producer's event type to its own local DTO.
 
