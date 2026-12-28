@@ -132,13 +132,14 @@ public class TicketActionService
 		if(ticket==null || ticket.getProjectId()!=dto.getProjectId())
 			throw new RuntimeException("Ticket not found");
 		
-		boolean ap=true;
 		MemberDetailsDto dt= pfc.verifyEmployee(ticket.getProjectId()).getBody();
 		if(dt==null || !Set.of("TEAM_LEAD","PROJECT_MANAGER", "DEVELOPER").contains(dt.getRole()))
-			ap=false;
+		{
+			throw new RuntimeException("UNAUTHORIZED");
+		}
 		
 		UserPrincipal up= (UserPrincipal) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
-		if(!ap || !(ticket.getAssignedEmployeeId().equals(up.getEmployeeId())))
+		if(!(ticket.getAssignedEmployeeId().equals(up.getEmployeeId())))
 		{
 			if(!Set.of("TEAM_LEAD", "PROJECT_MANAGER").contains(dt.getRole()))
 				throw new RuntimeException("UNAUTHORIZED");		
@@ -148,12 +149,14 @@ public class TicketActionService
 		TicketStatus status=dto.getStatus();
 		ticket.setStatus(status);
 		ticket.setUpdatedAt(java.time.LocalDateTime.now());
-			
+		
+		long empId= ticket.getAssignedEmployeeId();
 		if(status == TicketStatus.RESOLVED)
 		{
 				upd=true;
 				ticket.setClosedAt(java.time.LocalDateTime.now());
 				ticket.setApproved(TicketApprovalStatus.PENDING);
+				
 		}
 		else if(status == TicketStatus.REOPENED && Set.of("TEAM_LEAD", "PROJECT_MANAGER").contains(dt.getRole()))
 		{
@@ -174,6 +177,7 @@ public class TicketActionService
 		redisTemplate.delete("projectTickets:"+ticket.getProjectId());
 		redisTemplate.delete("AvailableTickets:"+ticket.getProjectId());
 		redisTemplate.delete("AllTickets:"+ticket.getProjectId());
+		redisTemplate.delete("userTickets:"+empId);
 			
 		if(upd)
 		{
