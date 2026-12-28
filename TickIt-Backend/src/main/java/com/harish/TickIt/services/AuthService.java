@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -64,6 +65,9 @@ public class AuthService
 	private SessionClearanceService sessionClearanceService;
 	@Autowired
 	private KafkaTemplate <String, Object> kafkaTemplate;
+	
+	@Value("${jwt.expiration}")
+	private Long EXPIRATION_TIME;
 	
 	@Transactional
 	public UserRegistration registerUser(UserRegDto dto)
@@ -272,6 +276,8 @@ public class AuthService
 				UUID sessionId= sm.get().getSessionId();
 				String tok=util.generateToken(usr, sessionId);
 				
+				UUID accessJti=sm.get().getAccessTokenJti();
+				redisTemplate.opsForValue().set("blacklist:"+accessJti,"BlackListed", Duration.ofMillis(EXPIRATION_TIME));
 				sm.get().setAccessTokenJti(util.getUuidFromToken(tok));
 				return tok;
 			}
