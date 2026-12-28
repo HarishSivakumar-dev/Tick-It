@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 270" width="920" height="270" role="img" aria-labelledby="title desc">
+  <title id="title">Ticket lifecycle</title>
+  <desc id="desc">Open work moves to development and review. Approval completes the review. Reopened work returns for reassignment.</desc>
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="#293854"/></pattern>
+    <style>
+      text { font: 600 20px system-ui, sans-serif; fill: #f1f5ff; text-anchor: middle }
+      .meta { font: bold 14px monospace; letter-spacing: 2px; fill: #a6b9d7 }
+      .packet { stroke-dasharray: 16 116; animation: send 1.55s linear infinite }
+      @keyframes send { from { stroke-dashoffset: 16 } to { stroke-dashoffset: -116 } }
+      @media (prefers-reduced-motion: reduce) { .packet { animation: none; stroke-dashoffset: -24 } }
+    </style>
+  </defs>
+  <rect width="920" height="270" rx="20" fill="#0c1529"/>
+  <rect width="920" height="270" rx="20" fill="url(#grid)"/>
+  <text class="meta" x="106" y="39">01 / QUEUE</text>
+  <text class="meta" x="323" y="39">02 / WORK</text>
+  <text class="meta" x="559" y="39">03 / REVIEW</text>
+  <text class="meta" x="804" y="39">04 / DECISION</text>
+  <g fill="none" stroke-linecap="round">
+    <path d="M180 126H234M412 126H470" stroke="#55caff" opacity=".35" stroke-width="3"/>
+    <path d="M180 126H234M412 126H470" stroke="#55caff" stroke-width="6" class="packet" style="animation-delay:0s"/>
+  </g>
+  <g fill="none" stroke-linecap="round">
+    <path d="M648 126H658Q682 126 682 102V98Q682 82 700 82H720" stroke="#4fe5b6" opacity=".35" stroke-width="3"/>
+    <path d="M648 126H658Q682 126 682 102V98Q682 82 700 82H720" stroke="#4fe5b6" stroke-width="6" class="packet" style="animation-delay:-1.25s"/>
+  </g>
+  <g fill="none" stroke-linecap="round">
+    <path d="M648 126H658Q682 126 682 150V154Q682 170 700 170H802M802 198V213Q802 240 775 240H350Q323 240 323 213V154" stroke="#ffc56a" opacity=".35" stroke-width="3"/>
+    <path d="M648 126H658Q682 126 682 150V154Q682 170 700 170H802M802 198V213Q802 240 775 240H350Q323 240 323 213V154" stroke="#ffc56a" stroke-width="6" class="packet" style="animation-delay:-0.75s"/>
+  </g>
+  <g transform="translate(32 98)">
+    <rect width="148" height="56" rx="13" fill="#142540" stroke="#55caff" stroke-width="1.5"/>
+    <text x="74" y="35">Open</text>
+  </g>
+  <g transform="translate(234 98)">
+    <rect width="178" height="56" rx="13" fill="#142540" stroke="#55caff" stroke-width="1.5"/>
+    <text x="89" y="35">In progress</text>
+  </g>
+  <g transform="translate(470 98)">
+    <rect width="178" height="56" rx="13" fill="#142540" stroke="#ffc56a" stroke-width="1.5"/>
+    <text x="89" y="35">Resolved</text>
+  </g>
+  <g transform="translate(720 54)">
+    <rect width="168" height="56" rx="13" fill="#142540" stroke="#4fe5b6" stroke-width="1.5"/>
+    <text x="84" y="35">Approved</text>
+  </g>
+  <g transform="translate(720 142)">
+    <rect width="168" height="56" rx="13" fill="#142540" stroke="#ffc56a" stroke-width="1.5"/>
+    <text x="84" y="35">Reopened</text>
+  </g>
+  <text class="meta" x="559" y="184">PENDING</text>
+  <text class="meta" x="559" y="226">REASSIGN</text>
+</svg>

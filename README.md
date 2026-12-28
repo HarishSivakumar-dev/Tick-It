@@ -14,6 +14,8 @@ A developer resolves a high-priority issue. Who verified the fix? What happens i
 
 ## Ticket lifecycle
 
+![Ticket progress from opening through review, with a return path for reassignment](docs/ticket-lifecycle.svg)
+
 **Open** → **In progress** → **Resolved** (pending review)
 
 ↳ **Approved** · Keep the resolution and record the decision.<br>
@@ -88,6 +90,8 @@ Tick-It runs as **eight Spring applications**. Five own business data. The gatew
 ### How data moves
 
 Ticket uses OpenFeign to look up employee details in Authentication and verify membership and project state in Project. The Feign interceptor forwards the caller's authorization header. Kafka handles the work that can happen asynchronously.
+
+![Kafka events moving from Authentication and Ticket to User, Project, and Notification](docs/kafka-events.svg)
 
 **Registration** → Authentication → User and Project<br>
 **Ticket activity** → Ticket → Notification

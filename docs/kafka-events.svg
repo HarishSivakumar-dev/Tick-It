@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 350" width="920" height="350" role="img" aria-labelledby="title desc">
+  <title id="title">Kafka event flow</title>
+  <desc id="desc">Authentication publishes registration events for User and Project. Ticket publishes actions and comments for Notification.</desc>
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="#293854"/></pattern>
+    <style>
+      text { font: 600 20px system-ui, sans-serif; fill: #f1f5ff; text-anchor: middle }
+      .meta { font: bold 14px monospace; letter-spacing: 2px; fill: #a6b9d7 }
+      .packet { stroke-dasharray: 16 116; animation: send 1.55s linear infinite }
+      @keyframes send { from { stroke-dashoffset: 16 } to { stroke-dashoffset: -116 } }
+      @media (prefers-reduced-motion: reduce) { .packet { animation: none; stroke-dashoffset: -24 } }
+    </style>
+  </defs>
+  <rect width="920" height="350" rx="20" fill="#0c1529"/>
+  <rect width="920" height="350" rx="20" fill="url(#grid)"/>
+  <text class="meta" x="132" y="36">PRODUCER</text>
+  <text class="meta" x="460" y="36">KAFKA TOPIC</text>
+  <text class="meta" x="792" y="36">CONSUMER</text>
+  <g fill="none" stroke-linecap="round">
+    <path d="M239 116H263Q282 116 282 97Q282 78 301 78H325M595 78H681" stroke="#55caff" opacity=".35" stroke-width="3"/>
+    <path d="M239 116H263Q282 116 282 97Q282 78 301 78H325M595 78H681" stroke="#55caff" stroke-width="6" class="packet" style="animation-delay:0s"/>
+  </g>
+  <g fill="none" stroke-linecap="round">
+    <path d="M239 116H263Q282 116 282 135Q282 154 301 154H325M595 154H681" stroke="#bb9cff" opacity=".35" stroke-width="3"/>
+    <path d="M239 116H263Q282 116 282 135Q282 154 301 154H325M595 154H681" stroke="#bb9cff" stroke-width="6" class="packet" style="animation-delay:-1.4s"/>
+  </g>
+  <g fill="none" stroke-linecap="round">
+    <path d="M239 268H263Q282 268 282 249Q282 230 301 230H325M595 230H619Q638 230 638 249Q638 268 657 268H681" stroke="#4fe5b6" opacity=".35" stroke-width="3"/>
+    <path d="M239 268H263Q282 268 282 249Q282 230 301 230H325M595 230H619Q638 230 638 249Q638 268 657 268H681" stroke="#4fe5b6" stroke-width="6" class="packet" style="animation-delay:-0.7s"/>
+  </g>
+  <g fill="none" stroke-linecap="round">
+    <path d="M239 268H263Q282 268 282 287Q282 306 301 306H325M595 306H619Q638 306 638 287Q638 268 657 268H681" stroke="#ffc56a" opacity=".35" stroke-width="3"/>
+    <path d="M239 268H263Q282 268 282 287Q282 306 301 306H325M595 306H619Q638 306 638 287Q638 268 657 268H681" stroke="#ffc56a" stroke-width="6" class="packet" style="animation-delay:-2.1s"/>
+  </g>
+  <g transform="translate(25 88)">
+    <rect width="214" height="56" rx="13" fill="#142540" stroke="#55caff" stroke-width="1.5"/>
+    <text x="107" y="35">Authentication</text>
+  </g>
+  <g transform="translate(25 240)">
+    <rect width="214" height="56" rx="13" fill="#142540" stroke="#4fe5b6" stroke-width="1.5"/>
+    <text x="107" y="35">Ticket</text>
+  </g>
+  <g transform="translate(325 50)">
+    <rect width="270" height="56" rx="13" fill="#142540" stroke="#55caff" stroke-width="1.5"/>
+    <text x="135" y="35">user-creation-topic</text>
+  </g>
+  <g transform="translate(325 126)">
+    <rect width="270" height="56" rx="13" fill="#142540" stroke="#bb9cff" stroke-width="1.5"/>
+    <text x="135" y="35">project-member-topic</text>
+  </g>
+  <g transform="translate(325 202)">
+    <rect width="270" height="56" rx="13" fill="#142540" stroke="#4fe5b6" stroke-width="1.5"/>
+    <text x="135" y="35">Ticket-Events</text>
+  </g>
+  <g transform="translate(325 278)">
+    <rect width="270" height="56" rx="13" fill="#142540" stroke="#ffc56a" stroke-width="1.5"/>
+    <text x="135" y="35">Ticket-Comments</text>
+  </g>
+  <g transform="translate(681 50)">
+    <rect width="214" height="56" rx="13" fill="#142540" stroke="#55caff" stroke-width="1.5"/>
+    <text x="107" y="35">User</text>
+  </g>
+  <g transform="translate(681 126)">
+    <rect width="214" height="56" rx="13" fill="#142540" stroke="#bb9cff" stroke-width="1.5"/>
+    <text x="107" y="35">Project</text>
+  </g>
+  <g transform="translate(681 240)">
+    <rect width="214" height="56" rx="13" fill="#142540" stroke="#4fe5b6" stroke-width="1.5"/>
+    <text x="107" y="35">Notification</text>
+  </g>
+</svg>
