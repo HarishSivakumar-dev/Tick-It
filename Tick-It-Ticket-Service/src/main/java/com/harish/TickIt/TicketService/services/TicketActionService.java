@@ -156,7 +156,7 @@ public class TicketActionService
 		ticket.setUpdatedAt(java.time.LocalDateTime.now());
 		
 		long empId= ticket.getAssignedEmployeeId();
-		if(status == TicketStatus.RESOLVED)
+		if(status == TicketStatus.RESOLVED && ticket.getApproved()==null)
 		{
 				upd=true;
 				ticket.setClosedAt(java.time.LocalDateTime.now());
@@ -171,6 +171,7 @@ public class TicketActionService
 				ticket.setClosedAt(null);
 				redisTemplate.delete("userTickets:"+ticket.getAssignedEmployeeId());
 				ticket.setAssignedEmployeeId(null);
+				ticket.setApproved(null);	
 		}
 		else
 		{
