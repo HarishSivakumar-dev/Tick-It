@@ -463,6 +463,10 @@ public class ProjectService
 		UserPrincipal usr= (UserPrincipal) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
 		ProjectBelongers pm= rep.findByProjectIdAndEmployeeIdAndIsActiveTrue(projectId, usr.getEmployeeId());
 		
+		if(pm==null)
+		{
+			throw new RuntimeException("UNAUTHORIZED");
+		}
 		MemberDetailsDto dto= new MemberDetailsDto();
 		dto.setEmployeeId(pm.getEmployeeId());
 		dto.setMailId(pm.getMailId());
@@ -480,6 +484,10 @@ public class ProjectService
 	{	
 		ProjectBelongers pm= rep.findByProjectIdAndEmployeeIdAndIsActiveTrue(projectId, employeeId);
 		
+		if(pm==null)
+		{
+			throw new RuntimeException("UNAUTHORIZED");
+		}
 		MemberDetailsDto dto= new MemberDetailsDto();
 		dto.setEmployeeId(pm.getEmployeeId());
 		dto.setMailId(pm.getMailId());
