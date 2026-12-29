@@ -132,6 +132,11 @@ public class TicketActionService
 		if(ticket==null || ticket.getProjectId()!=dto.getProjectId())
 			throw new RuntimeException("Ticket not found");
 		
+		if(ticket.getAssignedEmployeeId()==null)
+		{
+			throw new RuntimeException("This Task Cannot be performed");
+		}
+		
 		MemberDetailsDto dt= pfc.verifyEmployee(ticket.getProjectId()).getBody();
 		if(dt==null || !Set.of("TEAM_LEAD","PROJECT_MANAGER", "DEVELOPER").contains(dt.getRole()))
 		{
