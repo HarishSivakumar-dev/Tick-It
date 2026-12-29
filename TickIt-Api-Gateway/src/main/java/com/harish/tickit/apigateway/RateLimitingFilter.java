@@ -23,8 +23,8 @@ public class RateLimitingFilter extends org.springframework.web.filter.OncePerRe
 	private org.springframework.data.redis.core.script.DefaultRedisScript<Long> redisScript;
 	
 	private static final Map<String, Integer> rq= Map.of(
-			"/api/register", 10,
-			"/api/login", 10,
+			"/api/auth/user/register", 10,
+			"/api/auth/user/login", 10,
 			"/oauth2/authorization/google", 10,
 			"/login/oauth2/code/google", 20
 	);
