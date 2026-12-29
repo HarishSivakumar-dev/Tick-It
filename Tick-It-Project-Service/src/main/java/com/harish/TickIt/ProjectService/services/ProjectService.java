@@ -347,6 +347,7 @@ public class ProjectService
 			
 			if((bel.getRole().equals(ProjectRole.PROJECT_MANAGER) && count1==1) || (bel.getRole().equals(ProjectRole.TEAM_LEAD) && count2==1))
 			{
+				if(!dto.getStatus().equals(RemovalRequestStatus.REJECTED))
 				throw new RuntimeException("THIS ACTION CANNOT BE PERFORMED AS THIS IS THE ONLY "+bel.getRole()+" IN THE PROJECT");
 			}
 			
