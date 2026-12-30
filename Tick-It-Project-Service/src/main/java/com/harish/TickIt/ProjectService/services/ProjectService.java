@@ -365,7 +365,10 @@ public class ProjectService
 			manager.getCache("UserProjects").evict(employeeId);
 			manager.getCache("ProjectMembers").evict(projectId);
 			
+			if(dto.getStatus().equals(RemovalRequestStatus.APPROVED))
 			return "Member Removed Successfully";
+			else
+			return "Member Removal Rejected";
 		}
 	}
 	
